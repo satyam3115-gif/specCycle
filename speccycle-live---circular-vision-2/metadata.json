@@ -1,0 +1,8 @@
+{
+  "name": "SpecCycle Live - Circular Vision",
+  "description": "Enterprise-grade pre-owned eyewear marketplace. AI-driven refurbishment pipeline with Supabase backend and hosting-ready architecture.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
