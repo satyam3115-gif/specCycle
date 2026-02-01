@@ -3,8 +3,12 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.0';
 import { User, SpecItem, Order, RefurbishmentStatus } from '../types';
 
 // These environment variables should be configured in your hosting provider (e.g., Netlify, Vercel)
-const supabaseUrl = (process.env as any).SUPABASE_URL || 'https://your-project.supabase.co';
-const supabaseAnonKey = (process.env as any).SUPABASE_ANON_KEY || 'your-anon-key';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error("Missing Supabase Environment Variables. Check your Vercel settings!");
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
